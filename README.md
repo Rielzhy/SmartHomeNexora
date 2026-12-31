@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏠 Smart Home Alert
+#  Smart Home Alert
 
 **Pantau rumah, di mana saja.**<br>
 Aplikasi web pemantauan keamanan rumah berbasis ESP32/ESP8266.
@@ -12,28 +12,28 @@ Aplikasi web pemantauan keamanan rumah berbasis ESP32/ESP8266.
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32%2FESP8266-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
-🔗 **[Smart Home Alert](https://smarthomelaert.netlify.app/)**
+ **[Smart Home Alert](https://smarthomelaert.netlify.app/)**
 
 </div>
 
 ---
 
-## ✨ Fitur Utama
+##  Fitur Utama
 
 | Fitur | Keterangan |
 |---|---|
-| 🔐 Akun pengguna | Daftar, masuk, edit profil, dan pengaturan tersimpan di Supabase |
-| 🌡️ Pemantauan | Suhu, kelembapan, dan gerakan dari sensor ESP |
-| 🚨 Peringatan | Alarm saat suhu tinggi atau gerakan terdeteksi, lengkap dengan riwayat |
-| 🤖 Bot Telegram | Notifikasi otomatis ke Telegram masing-masing pengguna |
-| 📞 Kontak darurat | Hubungi keluarga atau tetangga lewat WhatsApp |
-| 🧪 Mode simulasi | Coba aplikasi tanpa alat fisik |
+|  Akun pengguna | Daftar, masuk, edit profil, dan pengaturan tersimpan di Supabase |
+|  Pemantauan | Suhu, kelembapan, dan gerakan dari sensor ESP |
+|  Peringatan | Alarm saat suhu tinggi atau gerakan terdeteksi, lengkap dengan riwayat |
+|  Bot Telegram | Notifikasi otomatis ke Telegram masing-masing pengguna |
+|  Kontak darurat | Hubungi keluarga atau tetangga lewat WhatsApp |
+|  Mode simulasi | Coba aplikasi tanpa alat fisik |
 
-## 🛠️ Teknologi
+##  Teknologi
 
 HTML, CSS, JavaScript, Node.js, Netlify Functions, Supabase (PostgreSQL + RLS), ESP32/ESP8266
 
-## 🚀 Menjalankan di Komputer
+##  Menjalankan di Komputer
 
 1. Pasang **Node.js v22** atau lebih baru.
 2. (Opsional) Salin `.env.example` menjadi `.env`, lalu isi `TELEGRAM_BOT_TOKEN` dan `SUPPORT_WHATSAPP`.
@@ -46,7 +46,7 @@ HTML, CSS, JavaScript, Node.js, Netlify Functions, Supabase (PostgreSQL + RLS), 
 
 4. Buka `http://localhost:3000`.
 
-## 👥 Anggota Kelompok
+##  Anggota Kelompok
 
 | No | Nama |
 |:-:|---|
