@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Home Alert</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/design.css">
+</head>
+<body>
+  <!-- AUTH SCREEN -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 4L6 11v12c0 11.1 7.7 21.5 18 24 10.3-2.5 18-12.9 18-24V11L24 4z" fill="#dbeafe" stroke="#173255" stroke-width="2.5"/>
+          <path d="M24 14l-9 7.5V33h18V21.5L24 14z" fill="#fff" stroke="#173255" stroke-width="2"/>
+          <path d="M24 22c-2.2 2.2-3 4-3 5.5a3 3 0 006 0c0-1.5-.8-3.3-3-5.5z" fill="#f97316"/>
+        </svg>
+        <h1>Smart Home Alert</h1>
+        <p class="mu" data-i18n="auth_subtitle">Pantau keamanan rumah, bot Telegram otomatis & kontak darurat.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tab-login" role="tab" aria-selected="true" data-i18n="auth_login_tab">Masuk</button>
+        <button type="button" id="tab-register" role="tab" aria-selected="false" data-i18n="auth_register_tab">Daftar</button>
+      </div>
+
+      <div id="auth-error" class="auth-error" hidden aria-live="polite"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email" data-i18n="label_email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" placeholder="budi@mail.com" required>
+        </div>
+        <div class="field">
+          <label for="login-password" data-i18n="label_password">Kata Sandi</label>
+          <input id="login-password" type="password" autocomplete="current-password" data-i18n-placeholder="ph_password" placeholder="Minimal 6 karakter" required>
+        </div>
+        <button type="submit" class="utama" style="width:100%" data-i18n="btn_login">Masuk</button>
+      </form>
+
+      <form id="register-form" hidden>
+        <div class="field">
+          <label for="reg-name" data-i18n="label_full_name">Nama Lengkap</label>
+          <input id="reg-name" type="text" autocomplete="name" placeholder="Budi Santoso" required>
+        </div>
+        <div class="field">
+          <label for="reg-email" data-i18n="label_email">Email</label>
+          <input id="reg-email" type="email" autocomplete="email" placeholder="budi@mail.com" required>
+        </div>
+        <div class="field">
+          <label for="reg-phone" data-i18n="label_wa_optional">No. WhatsApp (opsional)</label>
+          <input id="reg-phone" type="tel" autocomplete="tel" placeholder="081234567890">
+        </div>
+        <div class="field">
+          <label for="reg-tg" data-i18n="label_tg_optional">Telegram Chat ID (opsional)</label>
+          <input id="reg-tg" type="text" data-i18n-placeholder="ph_tg_chat_id" placeholder="Contoh: 123456789 (dari @userinfobot)">
+        </div>
+        <div class="field">
+          <label for="reg-password" data-i18n="label_password">Kata Sandi</label>
+          <input id="reg-password" type="password" autocomplete="new-password" data-i18n-placeholder="ph_password" placeholder="Minimal 6 karakter" required minlength="6">
+        </div>
+        <button type="submit" class="utama" style="width:100%" data-i18n="btn_create_account">Buat Akun</button>
+      </form>
+
+      <div class="demo-login-box" hidden>
+        <p class="mu" style="margin-bottom:8px" data-i18n="auth_demo_prompt">Ingin langsung mencoba?</p>
+        <button type="button" id="btn-demo-login" style="width:100%" data-i18n="btn_demo_login">Masuk dengan Akun Demo (budi@mail.com)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand-row">
+        <span class="logo"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 4L6 11v12c0 11.1 7.7 21.5 18 24 10.3-2.5 18-12.9 18-24V11L24 4z" fill="#dbeafe" stroke="#173255" stroke-width="2.5"/>
+          <path d="M24 14l-9 7.5V33h18V21.5L24 14z" fill="#fff" stroke="#173255" stroke-width="2"/>
+          <path d="M24 22c-2.2 2.2-3 4-3 5.5a3 3 0 006 0c0-1.5-.8-3.3-3-5.5z" fill="#f97316"/>
+        </svg></span>
+        <span>Smart Home Alert</span>
+      </div>
+
+      <nav class="nav-list" id="side-nav" aria-label="Main menu">
+        <button type="button" class="nav-btn" data-page="beranda" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg><span data-i18n="nav_home">Beranda</span></button>
+        <button type="button" class="nav-btn" data-page="pemantauan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-i18n="nav_monitoring">Pemantauan</span></button>
+        <button type="button" class="nav-btn" data-page="peringatan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span data-i18n="nav_alerts">Peringatan</span></button>
+        <button type="button" class="nav-btn" data-page="pengaturan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-i18n="nav_settings">Pengaturan</span></button>
+      </nav>
+
+      <button type="button" class="nav-btn mode-btn" id="btn-mode">Mode terang</button>
+
+      <div class="sidebar-footer">
+        <button type="button" class="user-mini" id="btn-user-card">
+          <span class="avatar" id="side-avatar">U</span>
+          <div style="min-width:0;flex:1">
+            <div id="side-name" style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">User</div>
+            <div id="side-email" class="mu small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">user@mail.com</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 4L6 11v12c0 11.1 7.7 21.5 18 24 10.3-2.5 18-12.9 18-24V11L24 4z" fill="#dbeafe" stroke="#173255" stroke-width="2.5"/>
+              <path d="M24 22c-2.2 2.2-3 4-3 5.5a3 3 0 006 0c0-1.5-.8-3.3-3-5.5z" fill="#f97316"/>
+            </svg>
+            <span>Smart Home</span>
+          </div>
+          <h1 id="page-title" style="font-size:18px;font-weight:700">Beranda</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="pill" id="conn-pill">Belum terhubung</span>
+          <button type="button" id="btn-bell" aria-label="Alerts" style="padding:8px 12px">🔔</button>
+        </div>
+      </header>
+
+      <main class="page-wrap">
+        <!-- BERANDA -->
+        <section data-section="beranda">
+          <div class="hero-banner" id="hero-banner">
+            <h2 class="hero-greeting" id="hero-greeting">Halo, Pengguna</h2>
+            <div class="hero-temp" id="hero-temp">--°C</div>
+            <div class="hero-badge" id="hero-badge">Menunggu data sensor</div>
+            <p id="hero-desc" hidden></p>
+            <div class="small" id="hero-updated" hidden></div>
+            <button type="button" id="btn-mark-safe" hidden data-i18n="btn_mark_safe">Tandai Aman</button>
+          </div>
+
+          <div class="quick-grid">
+            <button type="button" class="quick-card" data-jump="kontak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M16 4a4 4 0 010 8M22 21a7 7 0 00-4-6"/></svg><span data-i18n="quick_contacts">Kontak</span></button>
+            <button type="button" class="quick-card" data-jump="pemantauan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-i18n="quick_sensors">Sensor</span></button>
+            <button type="button" class="quick-card" data-jump="peringatan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="quick_history">Riwayat</span></button>
+          </div>
+
+          <div class="room-grid" id="room-cards"></div>
+
+          <div class="glass sim-bar">
+            <div>
+              <b data-i18n="sim_title">Simulasi sensor</b>
+              <div class="mu" id="sim-note">Data contoh, belum terhubung ke alat asli</div>
+            </div>
+            <div class="sim-actions">
+              <button type="button" class="bahaya" id="btn-sim-fire" data-i18n="sim_fire">Kebakaran</button>
+              <button type="button" class="biru" id="btn-sim-offline" data-i18n="sim_offline">Offline</button>
+              <button type="button" class="biru" id="btn-demo-mode" data-i18n="sim_normal">Normal</button>
+            </div>
+          </div>
+
+          <div class="event-grid" id="recent-alerts-list"></div>
+        </section>
+
+        <!-- PEMANTAUAN -->
+        <section data-section="pemantauan" hidden>
+          <p class="page-sub" id="limit-note">Batas peringatan 45°C</p>
+          <div class="room-grid" id="room-list"></div>
+
+          <details class="more">
+          <summary data-i18n="more_detail">Detail sensor dan grafik</summary>
+          <div class="tiles" id="sensor-tiles"></div>
+
+          <div class="duo">
+            <div class="card">
+              <div class="card-title"><span data-i18n="chart_temp_title">Grafik Suhu (60 detik)</span></div>
+              <svg class="chart" viewBox="0 0 300 100" preserveAspectRatio="none">
+                <line id="line-temp-limit" x1="0" x2="300" y1="30" y2="30" stroke="var(--bad)" stroke-dasharray="4 4"/>
+                <polyline id="chart-temp" fill="none" stroke="var(--ac)" stroke-width="2.5"/>
+              </svg>
+              <div class="mu" id="label-temp-limit" data-i18n="chart_temp_limit">Garis putus-putus: batas alarm suhu</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span data-i18n="chart_dist_title">Grafik Jarak Sensor (60 detik)</span></div>
+              <svg class="chart" viewBox="0 0 300 100" preserveAspectRatio="none">
+                <line id="line-dist-limit" x1="0" x2="300" y1="85" y2="85" stroke="var(--bad)" stroke-dasharray="4 4"/>
+                <polyline id="chart-dist" fill="none" stroke="var(--ac)" stroke-width="2.5"/>
+              </svg>
+              <div class="mu" id="label-dist-limit" data-i18n="chart_dist_limit">Garis putus-putus: batas alarm gerakan</div>
+            </div>
+          </div>
+
+          <div class="duo">
+            <div class="card" style="text-align:center">
+              <div class="card-title"><span data-i18n="score_title">Skor Keamanan Sesi Ini</span></div>
+              <div class="score-ring" id="score-ring">
+                <div class="score-num" id="score-num">-</div>
+              </div>
+              <div class="mu" id="score-advice" data-i18n="score_no_data">Belum ada data sesi.</div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span data-i18n="session_summary_title">Ringkasan Sesi</span></div>
+              <div id="session-summary"></div>
+              <button type="button" id="btn-reset-session" style="margin-top:12px" data-i18n="btn_reset_session">Mulai Sesi Baru</button>
+            </div>
+          </div>
+          </details>
+        </section>
+
+        <!-- PERINGATAN / RIWAYAT -->
+        <section data-section="peringatan" hidden>
+          <div class="card">
+            <div class="card-title">
+              <span data-i18n="alerts_history_title">Riwayat Peringatan (Database Supabase)</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <select id="alert-filter" aria-label="Filter status" style="width:auto;padding:8px 12px">
+                  <option value="" data-i18n="filter_all">Semua Status</option>
+                  <option value="AMAN" data-i18n="status_safe">AMAN</option>
+                  <option value="WASPADA" data-i18n="status_warning">WASPADA</option>
+                  <option value="SUHU TINGGI" data-i18n="status_high_temp">SUHU TINGGI</option>
+                  <option value="GERAKAN" data-i18n="status_motion">GERAKAN</option>
+                </select>
+                <button type="button" id="btn-export-csv" data-i18n="btn_export_csv">Unduh CSV</button>
+                <button type="button" class="outline-bahaya" id="btn-clear-alerts" data-i18n="btn_clear_alerts">Hapus Semua</button>
+              </div>
+            </div>
+            <div id="alerts-history-list"></div>
+          </div>
+        </section>
+
+        <!-- KONTAK DARURAT & WHATSAPP -->
+        <section data-section="kontak" hidden>
+          <div class="card" style="border-color:var(--bad);background:var(--bad-soft)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-weight:700;color:var(--bad)" data-i18n="fire_dept_label">Pemadam Kebakaran Darurat</div>
+                <div style="font-size:28px;font-weight:800;color:var(--bad)">113</div>
+              </div>
+              <a href="tel:113" style="text-decoration:none">
+                <button type="button" class="bahaya" data-i18n="btn_call_113">Hubungi 113</button>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span data-i18n="contacts_title">Kontak Darurat Keluarga & Tetangga</span>
+              <button type="button" class="utama" id="btn-open-add-contact" data-i18n="btn_add_contact">+ Tambah Kontak</button>
+            </div>
+            <p class="mu" style="margin-bottom:14px" data-i18n="contacts_desc">Klik tombol Chat WhatsApp untuk mengirim pesan darurat otomatis beserta status suhu rumah terkini.</p>
+            <div id="contacts-list"></div>
+          </div>
+        </section>
+
+        <!-- PENGATURAN & USER INFO -->
+        <section data-section="pengaturan" hidden>
+          <div class="card">
+            <div class="card-title">
+              <span data-i18n="esp_conn_title">Koneksi Perangkat ESP32 / ESP8266</span>
+              <span class="mu small" id="tg-status-pill">Telegram: -</span>
+            </div>
+            <form id="esp-connect-form" class="conn-bar">
+              <input id="esp-ip-input" type="text" value="cloud" data-i18n-placeholder="ph_esp_ip" placeholder="Ketik: cloud" aria-label="ESP IP">
+              <button type="submit" class="utama" data-i18n="btn_connect">Hubungkan</button>
+              <button type="button" id="btn-mute-60" data-i18n="btn_mute_60">Bisukan 60d</button>
+              <button type="button" id="btn-test-buzzer" data-i18n="btn_test_buzzer">Tes Buzzer</button>
+            </form>
+            <div class="mu" id="esp-hint" style="margin-top:8px" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span data-i18n="profile_title">User Info & Profil Akun</span>
+              <button type="button" class="outline-bahaya" id="btn-logout" data-i18n="btn_logout">Keluar</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+              <div class="avatar lg" id="profile-avatar">U</div>
+              <div>
+                <div id="profile-display-name" style="font-size:18px;font-weight:700">-</div>
+                <div id="profile-display-email" class="mu">-</div>
+                <div id="profile-display-joined" class="mu small">-</div>
+              </div>
+            </div>
+            <form id="profile-form">
+              <div class="duo" style="margin-bottom:0">
+                <div class="field">
+                  <label for="prof-name" data-i18n="label_full_name">Nama Lengkap</label>
+                  <input id="prof-name" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="prof-phone" data-i18n="label_wa_number">No. WhatsApp</label>
+                  <input id="prof-phone" type="tel" placeholder="081234567890">
+                </div>
+              </div>
+              <button type="submit" class="utama" data-i18n="btn_save_profile">Simpan Profil</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span data-i18n="tg_card_title">Bot Telegram Otomatis (Per User)</span>
+              <span class="pill" id="tg-config-badge">-</span>
+            </div>
+            <p class="mu" style="margin-bottom:14px" data-i18n="tg_card_desc">
+              Setiap kali alarm SUHU TINGGI atau GERAKAN aktif, bot @EyeGuardian_nexora_bot otomatis mengirim pesan ke Telegram kamu. Buka @EyeGuardian_nexora_bot lalu klik Start, dan cek Chat ID kamu lewat @userinfobot.
+            </p>
+            <form id="telegram-form">
+              <div class="row">
+                <label for="tg-enabled" style="font-weight:600" data-i18n="label_tg_enabled">Aktifkan pesan otomatis Telegram</label>
+                <input id="tg-enabled" type="checkbox">
+              </div>
+              <div class="field" style="margin-top:12px">
+                <label for="tg-chat-id" data-i18n="label_tg_chat_id">Telegram Chat ID</label>
+                <input id="tg-chat-id" type="text" data-i18n-placeholder="ph_tg_chat_id" placeholder="Contoh: 123456789 (dari @userinfobot)">
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="submit" class="utama" data-i18n="btn_save_tg">Simpan Pengaturan Telegram</button>
+                <button type="button" id="btn-test-telegram" data-i18n="btn_test_tg">Tes Kirim Telegram</button>
+              </div>
+            </form>
+            <div style="margin-top:16px">
+              <div class="small" style="font-weight:600;margin-bottom:8px" data-i18n="tg_logs_title">Log Pengiriman Telegram Terakhir</div>
+              <div id="telegram-logs-list" class="mu small" data-i18n="tg_logs_empty">Belum ada log pengiriman.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span data-i18n="settings_prefs_title">Batas Alarm & Preferensi Aplikasi</span></div>
+            <form id="settings-form">
+              <div class="row">
+                <label for="set-temp-limit" data-i18n="label_temp_limit">Batas suhu tinggi (°C)</label>
+                <input id="set-temp-limit" type="number" min="20" max="100" step="0.5" style="width:110px">
+              </div>
+              <div class="row">
+                <label for="set-dist-limit" data-i18n="label_dist_limit">Batas jarak gerakan (cm)</label>
+                <input id="set-dist-limit" type="number" min="2" max="400" step="1" style="width:110px">
+              </div>
+              <div class="row">
+                <label for="set-motion-armed" data-i18n="label_motion_armed">Deteksi gerakan aktif</label>
+                <input id="set-motion-armed" type="checkbox">
+              </div>
+              <div class="row">
+                <label for="set-theme" data-i18n="label_theme">Tema Tampilan</label>
+                <select id="set-theme" style="width:160px">
+                  <option value="terang" data-i18n="theme_light">Terang</option>
+                  <option value="gelap" data-i18n="theme_dark">Gelap</option>
+                  <option value="auto" data-i18n="theme_auto">Ikuti Perangkat</option>
+                </select>
+              </div>
+              <div class="row">
+                <label for="set-lang" data-i18n="label_lang">Bahasa / Language</label>
+                <select id="set-lang" style="width:160px">
+                  <option value="id">Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div class="row">
+                <label for="set-sound" data-i18n="label_sound">Bunyi alarm di web</label>
+                <input id="set-sound" type="checkbox">
+              </div>
+              <div class="row">
+                <label for="set-notif" data-i18n="label_notif">Notifikasi browser</label>
+                <input id="set-notif" type="checkbox">
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+                <button type="submit" class="utama" data-i18n="btn_save_settings">Simpan Pengaturan</button>
+                <button type="button" data-jump="bantuan" data-i18n="btn_open_help">Pusat Bantuan (WhatsApp)</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- BANTUAN & KONTAK WHATSAPP -->
+        <section data-section="bantuan" hidden>
+          <div class="card">
+            <div class="card-title"><span data-i18n="help_wa_title">Kontak Bantuan via WhatsApp</span></div>
+            <p class="mu" style="margin-bottom:14px" data-i18n="help_wa_desc">Butuh bantuan pemasangan ESP32/ESP8266, pengaturan Bot Telegram, atau kendala aplikasi? Hubungi tim bantuan langsung via WhatsApp.</p>
+            <div class="field">
+              <label for="wa-help-topic" data-i18n="label_help_topic">Pilih Topik Bantuan</label>
+              <select id="wa-help-topic">
+                <option value="Setup Perangkat ESP32 / ESP8266" data-i18n="topic_esp">Setup Perangkat ESP32 / ESP8266</option>
+                <option value="Konfigurasi Bot Telegram Otomatis" data-i18n="topic_tg">Konfigurasi Bot Telegram Otomatis</option>
+                <option value="Kendala Aplikasi Web" data-i18n="topic_app">Kendala Aplikasi Web</option>
+                <option value="Pertanyaan Lainnya" data-i18n="topic_other">Pertanyaan Lainnya</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wa-help-note" data-i18n="label_help_note">Catatan Tambahan (opsional)</label>
+              <input id="wa-help-note" type="text" data-i18n-placeholder="ph_help_note" placeholder="Contoh: Sensor suhu tidak terbaca">
+            </div>
+            <button type="button" class="wa-btn" id="btn-wa-support" data-i18n="btn_wa_support">Chat Bantuan WhatsApp Sekarang</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span data-i18n="wiring_title">Panduan Kabel & Setup ESP32 / ESP8266</span></div>
+            <div class="row"><span>DHT22 Data</span><b>GPIO4 (ESP32) / D2 (ESP8266)</b></div>
+            <div class="row"><span>HC-SR04 TRIG</span><b>GPIO5 (ESP32) / D5 (ESP8266)</b></div>
+            <div class="row"><span data-i18n="wiring_echo">HC-SR04 ECHO (pembagi tegangan 1k+2k)</span><b>GPIO18 (ESP32) / D6 (ESP8266)</b></div>
+            <div class="row"><span data-i18n="wiring_buzzer">Buzzer Aktif</span><b>GPIO19 (ESP32) / D7 (ESP8266)</b></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Bottom menu">
+    <button type="button" data-page="beranda" aria-current="page"><span data-i18n="mob_home">Beranda</span></button>
+    <button type="button" data-page="pemantauan"><span data-i18n="mob_monitoring">Pantau</span></button>
+    <button type="button" data-page="peringatan"><span data-i18n="mob_alerts">Riwayat</span></button>
+    <button type="button" data-page="kontak"><span data-i18n="mob_contacts">Kontak</span></button>
+    <button type="button" data-page="pengaturan"><span data-i18n="mob_settings">Profil</span></button>
+  </nav>
+
+  <!-- DIALOG: TAMBAH KONTAK -->
+  <dialog id="dialog-contact">
+    <div class="dialog-head">
+      <h2 style="font-size:18px" data-i18n="dlg_add_contact_title">Tambah Kontak Darurat</h2>
+      <button type="button" id="close-contact-dialog" aria-label="Close">✕</button>
+    </div>
+    <form id="contact-form">
+      <div class="field">
+        <label for="c-name" data-i18n="label_contact_name">Nama Kontak</label>
+        <input id="c-name" type="text" placeholder="Siti Santoso" required>
+      </div>
+      <div class="field">
+        <label for="c-relation" data-i18n="label_contact_relation">Hubungan</label>
+        <input id="c-relation" type="text" data-i18n-placeholder="ph_contact_relation" placeholder="Contoh: Ibu / Tetangga / Keamanan">
+      </div>
+      <div class="field">
+        <label for="c-phone" data-i18n="label_contact_phone">Nomor WhatsApp / Telepon</label>
+        <input id="c-phone" type="tel" placeholder="081234567890" required>
+      </div>
+      <button type="submit" class="utama" style="width:100%" data-i18n="btn_save_contact">Simpan Kontak</button>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: PERINGATAN DARURAT -->
+  <dialog id="dialog-fire">
+    <div class="dialog-head">
+      <h2 style="font-size:18px;color:var(--bad)" id="fire-dialog-title">Peringatan Darurat!</h2>
+      <button type="button" id="close-fire-dialog" aria-label="Close">✕</button>
+    </div>
+    <p id="fire-dialog-desc" style="margin-bottom:16px"></p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a href="tel:113" style="text-decoration:none"><button type="button" class="bahaya" style="width:100%" data-i18n="btn_call_fire">Hubungi Pemadam Kebakaran (113)</button></a>
+      <button type="button" class="wa-btn" id="btn-fire-wa" data-i18n="btn_send_wa_emergency">Kirim Pesan Darurat WhatsApp</button>
+      <button type="button" class="aman-btn" id="btn-fire-safe" data-i18n="btn_mark_safe_full">Tandai Kondisi Aman</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden aria-live="polite"></div>
+  <script src="/app.js"></script>
+  <script src="/design.js"></script>
+</body>
+</html>

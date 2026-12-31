@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Bukan rahasia, jadi dikecualikan dari secrets scanning. Token dan key tetap dipindai.
+  SECRETS_SCAN_OMIT_KEYS = "SUPPORT_NAME,SUPPORT_WHATSAPP,SUPABASE_URL"
+
+[functions]
+  node_bundler = "esbuild"

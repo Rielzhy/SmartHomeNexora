@@ -1,0 +1,53 @@
+/* Desain Figma "Home Alert" */
+html:not(.gelap){--bg:#f3f4f6;--surface:#fff;--tx:#1f2937;--mu:#5b6678;--bd:#e5e7eb;--ac:#1e3a5f}
+html body,html:not(.gelap) body{background:var(--bg);font-family:Roboto,'Segoe UI',system-ui,sans-serif}
+html body .app-shell{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto}
+html body .sidebar{display:none}
+html body .page-wrap{padding:0 14px 110px}
+html body .topbar,html body[data-page] .topbar{display:flex;position:static;padding:18px;margin:0 0 14px;background:linear-gradient(110deg,#1e3a5f,#2f5585);color:#fff;border-radius:0 0 22px 22px}
+html body .topbar #page-title{color:#fff;font-size:24px!important}
+html body[data-page=beranda] .topbar{display:none}
+html body .mobile-brand span{display:none}
+html body .mobile-nav:not([hidden]){display:flex;justify-content:space-around;position:fixed;left:50%;transform:translateX(-50%);right:auto;bottom:10px;width:min(432px,calc(100% - 20px));background:var(--surface);border-radius:24px;box-shadow:0 8px 28px rgba(15,31,61,.2);z-index:20}
+html body .card,html body .room,html body .event{background:var(--surface);color:var(--tx);border:1px solid var(--bd);border-radius:14px;box-shadow:0 4px 14px -6px rgba(15,31,61,.18)}
+html body button.utama{background:linear-gradient(90deg,#1e3a5f,#4a7fc1);color:#fff;border:0}
+/* Beranda */
+html body .hero-banner{margin:0 -14px 12px;border-radius:0;border:0;color:#fff;min-height:250px;padding:28px 18px}
+html body .hero-temp{font-size:52px}
+html body .hero-greeting{font-size:21px}
+html body #hero-badge{display:inline-block;background:#166534;padding:4px 12px;border-radius:20px;font-size:13px}
+html body .hero-banner.wn #hero-badge{background:#b45309}
+html body .hero-banner.bad #hero-badge{background:#b91c1c}
+html:not(.gelap) body .quick-card{background:#e8f0fb;color:#1e3a5f;border:0}
+html:not(.gelap) body .quick-card:nth-child(2){background:#e7f6ec}
+html:not(.gelap) body .quick-card:nth-child(3){background:#f1eafb}
+html body[data-page=beranda] #room-cards{display:none}
+html body .event-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+/* Pemantauan */
+html body #room-list{grid-template-columns:1fr 1fr;gap:10px}
+html body .room.line{display:block;padding:14px}
+html body .room.line strong{font-size:30px;color:var(--ac);margin:6px 0}
+html body .room.line::after{content:'';display:block;height:4px;border-radius:4px;background:#166534;width:65%}
+html body .room.line.danger{background:var(--bad-soft)}
+html body .room.line.danger::after{background:#b91c1c;width:100%}
+/* Ringkasan peringatan */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:var(--surface);border:1px solid var(--bd);border-radius:12px;padding:10px;font-size:12px}
+.stats b{display:block;font-size:22px}
+/* Masuk / Daftar */
+html body .auth-screen:not([hidden]){background:var(--bg);align-items:flex-start}
+html body .auth-card{background:transparent;border:0;box-shadow:none;max-width:420px}
+html body .auth-brand,html body .auth-card form{background:var(--surface);padding:18px;border-radius:14px;box-shadow:0 4px 14px -6px rgba(15,31,61,.18);margin-bottom:12px}
+/* Peringatan kebakaran layar penuh */
+html body #dialog-fire[open]{width:min(460px,100%);max-width:100%;height:100%;max-height:100%;margin:auto;border:0;border-radius:0;padding:0 18px 24px;background:var(--surface);color:var(--tx)}
+html body #dialog-fire .dialog-head{margin:0 -18px 18px;padding:40px 18px;background:linear-gradient(#1e3a5f,#8b3a48)}
+html body #dialog-fire .dialog-head h2{color:#fff!important;font-size:26px!important}
+/* Splash & Welcome */
+#intro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;background:#fff;color:#1e3a5f}
+#intro img{width:96px}
+#intro h1{font-size:30px}
+#intro.welcome{background:linear-gradient(110deg,#1e3a5f,#4a7fc1);color:#fff}
+#intro .act{display:none;width:100%;max-width:380px;flex-direction:column;gap:10px;margin-top:40px}
+#intro.welcome .act{display:flex}
+#intro button{background:#fff;color:#1e3a5f}
+#intro button+button{background:transparent;color:#fff;border:1px solid #fff}

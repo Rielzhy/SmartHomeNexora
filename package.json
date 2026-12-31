@@ -1,0 +1,13 @@
+{
+  "name": "smart-home-alert-esp-web",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "deploy": "npx netlify-cli deploy --prod"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": { "@netlify/blobs": "^10.0.0" },
+  "license": "MIT"
+}
