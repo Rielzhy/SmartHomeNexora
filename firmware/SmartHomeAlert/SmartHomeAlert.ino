@@ -254,7 +254,6 @@ void loop() {
     lembap = dht.readHumidity();
     jarak = bacaJarakCm();
     evaluasi();
-
     // kirim berkala, dan langsung saat status alarm berubah
     static unsigned long terakhirCloud = 0;
     static int statusTerkirim = -1;
