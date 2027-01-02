@@ -272,17 +272,29 @@ class DashboardTest extends TestCase
     public function test_crud_kontak_dan_normalisasi_wa(): void
     {
         $this->masuk();
-        $r = $this->postJson('/api/contacts', ['nama' => 'Ibu', 'whatsapp' => '0812-3456-789', 'telegram_chat_id' => '555'])
-            ->assertCreated()->assertJson(['whatsapp' => '628123456789', 'wa_url' => 'https://wa.me/628123456789', 'aktif' => true]);
+        $r = $this->postJson('/api/contacts', ['nama' => 'Siti Santoso', 'hubungan' => 'Ibu', 'whatsapp' => '0812-3456-789', 'telegram_chat_id' => '555'])
+            ->assertCreated()->assertJson(['hubungan' => 'Ibu', 'whatsapp' => '628123456789', 'wa_url' => 'https://wa.me/628123456789', 'aktif' => true]);
 
         $this->postJson('/api/contacts', ['nama' => 'Kosong'])->assertStatus(422);
         $this->postJson('/api/contacts', ['nama' => 'Salah', 'telegram_chat_id' => 'abc'])->assertStatus(422);
         $this->postJson('/api/contacts', ['nama' => 'Salah', 'whatsapp' => '12'])->assertStatus(422);
 
         $id = $r->json('id');
-        $this->putJson("/api/contacts/$id", ['nama' => 'Ibu', 'whatsapp' => '628123456789', 'aktif' => false])->assertJson(['aktif' => false]);
+        $this->putJson("/api/contacts/$id", ['nama' => 'Ibu', 'hubungan' => 'Keluarga', 'whatsapp' => '628123456789', 'aktif' => false])
+            ->assertJson(['hubungan' => 'Keluarga', 'aktif' => false]);
         $this->deleteJson("/api/contacts/$id")->assertOk();
         $this->assertDatabaseCount('contacts', 0);
+    }
+
+    public function test_dashboard_menampilkan_kontak_darurat_dan_tombol_panggilan(): void
+    {
+        $this->masuk()->get('/')
+            ->assertOk()
+            ->assertSee('Kontak Darurat')
+            ->assertSee('Pemadam Kebakaran')
+            ->assertSee('tel:113')
+            ->assertSee('Kontak pribadi')
+            ->assertSee('Hubungan');
     }
 
     public function test_kontak_aktif_ikut_menerima_telegram(): void

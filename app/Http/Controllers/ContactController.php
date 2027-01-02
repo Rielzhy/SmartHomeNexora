@@ -13,6 +13,7 @@ class ContactController extends Controller
     {
         $d = $request->validate([
             'nama' => ['required', 'string', 'max:80'],
+            'hubungan' => ['nullable', 'string', 'max:80'],
             'telegram_chat_id' => ['nullable', 'string', 'regex:/^-?\d{1,20}$/'],
             'whatsapp' => ['nullable', 'string', 'regex:/^\+?[0-9\s-]{8,20}$/'],
             'aktif' => ['nullable', 'boolean'],

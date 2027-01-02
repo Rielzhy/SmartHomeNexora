@@ -8,7 +8,7 @@ class Contact extends Model
 {
     public const MAKS = 30;
 
-    protected $fillable = ['nama', 'telegram_chat_id', 'whatsapp', 'aktif'];
+    protected $fillable = ['nama', 'hubungan', 'telegram_chat_id', 'whatsapp', 'aktif'];
 
     protected function casts(): array
     {
@@ -32,6 +32,7 @@ class Contact extends Model
         return [
             'id' => $this->id,
             'nama' => $this->nama,
+            'hubungan' => $this->hubungan,
             'telegram_chat_id' => $this->telegram_chat_id,
             'whatsapp' => $this->whatsapp,
             'wa_url' => $this->whatsapp ? 'https://wa.me/'.$this->whatsapp : null,

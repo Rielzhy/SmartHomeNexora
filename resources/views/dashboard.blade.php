@@ -166,6 +166,28 @@ details.row{display:block}summary{cursor:pointer;font-weight:600}
 .ph2 select{height:38px;font-size:13px}
 .kosong2{padding:18px 16px;color:var(--mu);font-size:14px}
 .pesan-ok{color:var(--ok)}.pesan-err{color:var(--bad)}
+.emergency-card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;margin-bottom:20px;border:1px solid var(--bad);border-radius:20px;background:var(--badbg);color:var(--bad)}
+.emergency-card strong{display:block;font-size:28px;line-height:1.2}
+.emergency-call{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 18px;border-radius:12px;background:var(--bad);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.contact-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.contact-heading h2{margin:0}
+.contact-list{display:grid;gap:10px}
+.contact-card{padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--sh)}
+.contact-top,.contact-bottom,.contact-person{display:flex;align-items:center;gap:12px}
+.contact-top,.contact-bottom{justify-content:space-between}
+.contact-person{min-width:0}
+.contact-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--navy);font-size:12px;font-weight:700;flex:none}
+.gelap .contact-avatar{color:#fff}
+.contact-info{min-width:0}
+.contact-info b,.contact-info span{display:block}
+.contact-info b{font-size:14px;font-weight:600}
+.contact-info span,.contact-phone{font-size:12px;color:var(--mu)}
+.contact-bottom{margin-top:10px;flex-wrap:wrap}
+.contact-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.contact-active{display:inline-flex;align-items:center;gap:6px;color:var(--mu);font-size:12px;cursor:pointer}
+.contact-active .sw{width:40px;height:24px}
+.contact-active .sw::after{width:18px;height:18px}
+.contact-active .sw:checked::after{transform:translateX(16px)}
 
 /* dialog */
 dialog{border:0;border-radius:28px;padding:28px 24px 22px;width:calc(100% - 48px);max-width:340px;text-align:center;background:var(--card);color:var(--tx);box-shadow:0 20px 60px rgba(15,23,42,.35)}
@@ -258,7 +280,7 @@ body{display:block}
 <form class="conn" id="f"><select id="dev" aria-label="Perangkat tersimpan" hidden></select><input id="ip" placeholder="IP ESP32, mis. 192.168.1.25" aria-label="IP ESP32" autocomplete="off"><button class="btn utama">Hubungkan</button><button type="button" class="btn" id="bd">Demo</button></form>
 <div class="mu" id="hint"></div></div>
 <div class="cepat">
-<button data-ke="kontak"><span class="bul"><svg class="i"><use href="#i-users"/></svg></span>Kontak</button>
+<button data-ke="kontak"><span class="bul"><svg class="i"><use href="#i-users"/></svg></span>Kontak Darurat</button>
 <button data-ke="peringatan"><span class="bul"><svg class="i"><use href="#i-clock"/></svg></span>Riwayat</button>
 <button data-ke="perangkat"><span class="bul"><svg class="i"><use href="#i-cpu"/></svg></span>Sensor</button>
 </div></div>
@@ -300,7 +322,7 @@ body{display:block}
 <div class="sec">PERANGKAT DAN KONTAK</div>
 <div class="daftar">
 <button class="srow" data-ke="perangkat"><span class="bul"><svg class="i"><use href="#i-cpu"/></svg></span><span class="st"><b>Perangkat</b><span id="cnt-dev">-</span></span><svg class="i"><use href="#i-chev"/></svg></button>
-<button class="srow" data-ke="kontak"><span class="bul"><svg class="i"><use href="#i-users"/></svg></span><span class="st"><b>Kontak</b><span id="cnt-kon">-</span></span><svg class="i"><use href="#i-chev"/></svg></button>
+<button class="srow" data-ke="kontak"><span class="bul"><svg class="i"><use href="#i-users"/></svg></span><span class="st"><b>Kontak Darurat</b><span id="cnt-kon">-</span></span><svg class="i"><use href="#i-chev"/></svg></button>
 </div>
 
 <div class="sec">BATAS ALARM</div>
@@ -346,15 +368,19 @@ body{display:block}
 
 <!-- KONTAK -->
 <section data-hal="kontak" hidden>
-<div class="gh"><div class="atas"><button class="kembali" data-ke="pengaturan" aria-label="Kembali"><svg class="i"><use href="#i-back"/></svg></button></div><h1>Kontak</h1><p>Penerima peringatan lewat Telegram dan WhatsApp</p></div>
-<div class="daftar" id="konlist"></div>
-<form class="card" id="kf" style="margin-top:16px"><h2 id="kf-j">Tambah kontak</h2>
-<div class="fgrid"><div class="fld"><label for="kn-nama">Nama</label><input id="kn-nama" maxlength="80" required placeholder="mis. Ibu"></div>
-<div class="fld"><label for="kn-tg">Chat ID Telegram</label><input id="kn-tg" maxlength="21" inputmode="numeric" placeholder="mis. 123456789" autocomplete="off"></div>
-<div class="fld"><label for="kn-wa">Nomor WhatsApp</label><input id="kn-wa" maxlength="20" inputmode="tel" placeholder="mis. 08123456789" autocomplete="off"></div></div>
-<div class="mu" style="margin-top:8px">Isi minimal salah satu. Kontak aktif dengan Chat ID akan ikut menerima pesan alarm dari bot.</div>
-<div class="aksi" style="margin-top:14px"><button class="btn utama" id="kn-simpan">Tambah</button><button type="button" class="btn" id="kn-batal" hidden>Batal</button></div>
-<div class="mu" id="kn-pesan" style="margin-top:8px"></div></form>
+<div class="gh"><div class="atas"><button class="kembali" data-ke="pengaturan" aria-label="Kembali"><svg class="i"><use href="#i-back"/></svg></button></div><h1>Kontak Darurat</h1><p>Hubungi layanan darurat atau orang terdekat</p></div>
+<div class="emergency-card"><div><span>Pemadam Kebakaran</span><strong>113</strong></div><a class="emergency-call" href="tel:113">Hubungi</a></div>
+<div class="contact-heading"><h2>Kontak pribadi</h2><button type="button" class="btn utama" id="kn-tambah">+ Tambah Kontak</button></div>
+<div class="mu" id="kn-pesan" style="margin-bottom:10px"></div>
+<div class="contact-list" id="konlist"></div>
+<form class="card" id="kf" style="margin-top:16px" hidden><h2 id="kf-j">Tambah kontak darurat</h2>
+<div class="fgrid"><div class="fld"><label for="kn-nama">Nama</label><input id="kn-nama" maxlength="80" required placeholder="mis. Siti Santoso"></div>
+<div class="fld"><label for="kn-hubungan">Hubungan</label><input id="kn-hubungan" maxlength="80" placeholder="mis. Ibu, tetangga, keamanan"></div>
+<div class="fld"><label for="kn-wa">Nomor telepon / WhatsApp</label><input id="kn-wa" maxlength="20" inputmode="tel" placeholder="mis. 081234567890" autocomplete="off"></div>
+<div class="fld"><label for="kn-tg">Chat ID Telegram (opsional)</label><input id="kn-tg" maxlength="21" inputmode="numeric" placeholder="mis. 123456789" autocomplete="off"></div></div>
+<div class="mu" style="margin-top:8px">Nomor telepon dipakai untuk tombol Hubungi dan WhatsApp. Kontak aktif dengan Chat ID menerima pesan alarm Telegram. Isi nomor telepon atau Chat ID.</div>
+<div class="aksi" style="margin-top:14px"><button class="btn utama" id="kn-simpan">Tambah</button><button type="button" class="btn" id="kn-batal">Batal</button></div>
+</form>
 </section>
 
 <!-- STATISTIK -->
@@ -567,22 +593,36 @@ resetFormDev();pesan('dv-pesan','Tersimpan.',true);await muatDevs()}catch(x){pes
 $('dev').onchange=()=>{const d=devs.find(x=>String(x.id)===$('dev').value);if(!d)return;
 if(d.ip){$('ip').value=d.ip;sambung(d.ip,d.id)}else{devId=d.id;tampilDevs();$('hint').textContent='Perangkat ini belum punya IP. Isi di Pengaturan > Perangkat.'}};
 
-async function muatKons(){try{kons=await api('/api/contacts')}catch(e){kons=[]}tampilKons()}
+async function muatKons(){try{kons=await api('/api/contacts');tampilKons()}catch(e){$('cnt-kon').textContent='Gagal memuat kontak';const m=document.createElement('div');m.className='kosong2';m.textContent='Gagal memuat daftar kontak.';$('konlist').replaceChildren(m);pesan('kn-pesan',galat(e),false)}}
 function tampilKons(){
 $('cnt-kon').textContent=kons.length?kons.length+' kontak':'Belum ada kontak';
 const l=$('konlist');
-if(!kons.length){const e=document.createElement('div');e.className='kosong2';e.textContent='Belum ada kontak. Tambahkan penerima peringatan di bawah.';l.replaceChildren(e);return}
+if(!kons.length){const e=document.createElement('div');e.className='kosong2';e.textContent='Belum ada kontak darurat. Tambahkan keluarga atau tetangga yang bisa dihubungi.';l.replaceChildren(e);return}
 l.replaceChildren(...kons.map(k=>{
 const sw=document.createElement('input');sw.type='checkbox';sw.className='sw';sw.checked=k.aktif;sw.setAttribute('aria-label','Aktif: '+k.nama);
-sw.onchange=()=>KIRIM('PUT','/api/contacts/'+k.id,{nama:k.nama,telegram_chat_id:k.telegram_chat_id,whatsapp:k.whatsapp,aktif:sw.checked}).then(muatKons).catch(e=>{sw.checked=!sw.checked;pesan('kn-pesan',galat(e),false)});
-const acts=[sw];
-if(k.wa_url&&k.wa_url.startsWith('https://wa.me/')){const a=document.createElement('a');a.className='btn mini';a.href=k.wa_url;a.target='_blank';a.rel='noopener';a.innerHTML=ik('chat');a.append('WA');acts.push(a)}
-acts.push(tb('Ubah','edit','',()=>ubahKon(k),true),tb('Hapus','trash','bahaya',()=>konfirmasi('Hapus kontak?','"'+k.nama+'" tidak akan menerima peringatan lagi.','Hapus',()=>KIRIM('DELETE','/api/contacts/'+k.id).then(muatKons).catch(e=>pesan('kn-pesan',galat(e),false))),true));
-return sr('users',k.nama,[k.telegram_chat_id&&'Telegram '+k.telegram_chat_id,k.whatsapp&&'WA '+k.whatsapp].filter(Boolean).join(' · ')+(k.aktif?'':' · nonaktif'),acts)}))}
-function resetFormKon(){edKon=null;$('kf').reset();$('kf-j').textContent='Tambah kontak';$('kn-simpan').textContent='Tambah';$('kn-batal').hidden=true}
-function ubahKon(k){edKon=k.id;$('kn-nama').value=k.nama;$('kn-tg').value=k.telegram_chat_id||'';$('kn-wa').value=k.whatsapp||'';$('kf-j').textContent='Ubah kontak';$('kn-simpan').textContent='Simpan';$('kn-batal').hidden=false;$('kn-nama').focus()}
+sw.onchange=()=>KIRIM('PUT','/api/contacts/'+k.id,{nama:k.nama,hubungan:k.hubungan,telegram_chat_id:k.telegram_chat_id,whatsapp:k.whatsapp,aktif:sw.checked}).then(muatKons).catch(e=>{sw.checked=!sw.checked;pesan('kn-pesan',galat(e),false)});
+const item=document.createElement('article');item.className='contact-card';
+const top=document.createElement('div');top.className='contact-top';
+const person=document.createElement('div');person.className='contact-person';
+const avatar=document.createElement('span');avatar.className='contact-avatar';avatar.textContent=k.nama.trim().split(/\s+/).slice(0,2).map(n=>n.charAt(0)).join('').toUpperCase();
+const info=document.createElement('div');info.className='contact-info';const name=document.createElement('b');name.textContent=k.nama;const relation=document.createElement('span');relation.textContent=k.hubungan||'Kontak darurat';info.append(name,relation);person.append(avatar,info);
+const edit=tb('Ubah','edit','',()=>ubahKon(k),true);top.append(person,edit);
+const bottom=document.createElement('div');bottom.className='contact-bottom';
+const phone=document.createElement('span');phone.className='contact-phone';phone.textContent=k.whatsapp?(k.whatsapp.startsWith('62')?'0'+k.whatsapp.slice(2):k.whatsapp):'Nomor telepon belum diisi';
+const actions=document.createElement('div');actions.className='contact-actions';
+const active=document.createElement('label');active.className='contact-active';active.append(sw,document.createTextNode('Terima alarm'));
+actions.append(active);
+if(k.whatsapp){const call=document.createElement('a');call.className='btn mini utama';call.href='tel:'+k.whatsapp;call.textContent='Hubungi';actions.append(call)}
+if(k.wa_url&&k.wa_url.startsWith('https://wa.me/')){const wa=document.createElement('a');wa.className='btn mini';wa.href=k.wa_url;wa.target='_blank';wa.rel='noopener';wa.textContent='WhatsApp';actions.append(wa)}
+actions.append(tb('Hapus','trash','bahaya',()=>konfirmasi('Hapus kontak?','"'+k.nama+'" tidak akan menerima peringatan lagi.','Hapus',()=>KIRIM('DELETE','/api/contacts/'+k.id).then(muatKons).catch(e=>pesan('kn-pesan',galat(e),false))),true));
+bottom.append(phone,actions);item.append(top,bottom);return item
+}))}
+function resetFormKon(){edKon=null;$('kf').reset();$('kf').hidden=true;$('kf-j').textContent='Tambah kontak darurat';$('kn-simpan').textContent='Tambah'}
+function bukaFormKon(){resetFormKon();$('kf').hidden=false;$('kf').scrollIntoView({behavior:'smooth',block:'center'});$('kn-nama').focus()}
+function ubahKon(k){edKon=k.id;$('kn-nama').value=k.nama;$('kn-hubungan').value=k.hubungan||'';$('kn-tg').value=k.telegram_chat_id||'';$('kn-wa').value=k.whatsapp||'';$('kf-j').textContent='Ubah kontak darurat';$('kn-simpan').textContent='Simpan';$('kf').hidden=false;$('kf').scrollIntoView({behavior:'smooth',block:'center'});$('kn-nama').focus()}
+$('kn-tambah').onclick=bukaFormKon;
 $('kn-batal').onclick=()=>{resetFormKon();$('kn-pesan').textContent=''};
-$('kf').onsubmit=async e=>{e.preventDefault();const b={nama:$('kn-nama').value.trim(),telegram_chat_id:$('kn-tg').value.trim()||null,whatsapp:$('kn-wa').value.trim()||null};
+$('kf').onsubmit=async e=>{e.preventDefault();const b={nama:$('kn-nama').value.trim(),hubungan:$('kn-hubungan').value.trim()||null,telegram_chat_id:$('kn-tg').value.trim()||null,whatsapp:$('kn-wa').value.trim()||null};
 try{if(edKon){const k=kons.find(x=>x.id===edKon);await KIRIM('PUT','/api/contacts/'+edKon,{...b,aktif:k?k.aktif:true})}else await KIRIM('POST','/api/contacts',b);
 resetFormKon();pesan('kn-pesan','Tersimpan.',true);await muatKons()}catch(x){pesan('kn-pesan',galat(x),false)}};
 
