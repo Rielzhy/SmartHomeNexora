@@ -320,7 +320,7 @@ body{display:block}
 
 <div class="sec">BOT TELEGRAM</div>
 <div class="daftar">
-<div class="srow"><span class="bul"><svg class="i"><use href="#i-send"/></svg></span><div class="st"><b id="tg-status">-</b><span id="tg-pesan">Token diatur di file .env. Penerima: Chat ID di .env dan kontak aktif.</span></div><button class="btn" id="tg-tes">Kirim pesan tes</button></div>
+<div class="srow"><span class="bul"><svg class="i"><use href="#i-send"/></svg></span><div class="st"><b id="tg-status">-</b><span id="tg-pesan">Tambahkan TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID di Variables Railway, atau tambahkan kontak Telegram aktif.</span></div><button class="btn" id="tg-tes">Kirim pesan tes</button></div>
 </div>
 
 <div class="sec">DUKUNGAN</div>
@@ -616,9 +616,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ke]');if(b
 $('f').onsubmit=e=>{e.preventDefault();$('ip').blur();sambung($('ip').value)};
 $('bd').onclick=()=>{ganti(true,'');tampilDevs();mode('Mode demo');$('hint').textContent='Ini data contoh, bukan dari alatmu. Tidak disimpan ke riwayat.';tick()};
 $('reset').onclick=resetStat;
-$('tg-status').textContent=CFG.tg?'Bot Telegram aktif':'Belum diatur di .env';
+$('tg-status').textContent=CFG.tg?'Bot Telegram aktif':'Konfigurasi Telegram belum lengkap';
 $('tg-tes').onclick=async()=>{$('tg-pesan').textContent='Mengirim...';try{const r=await api('/api/telegram/test',{method:'POST'});
-$('tg-pesan').textContent={terkirim:'Pesan tes terkirim. Cek Telegram kamu.',nonaktif:'Isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID di file .env lalu muat ulang.',gagal:'Gagal mengirim. Cek token, Chat ID, dan pastikan sudah menekan Start di bot.'}[r.hasil]||'Selesai.'}catch(e){$('tg-pesan').textContent='Gagal menghubungi server.'}};
+$('tg-pesan').textContent={terkirim:'Pesan tes terkirim. Cek Telegram kamu.',nonaktif:'Tambahkan TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID di Variables Railway, atau tambahkan kontak Telegram aktif.',gagal:'Gagal mengirim. Cek token, Chat ID, dan pastikan sudah menekan Start di bot.'}[r.hasil]||'Selesai.'}catch(e){$('tg-pesan').textContent='Gagal menghubungi server.'}};
 $('keluar').onclick=()=>konfirmasi('Keluar dari akun?','Kamu perlu memasukkan kata sandi lagi untuk membuka dashboard.','Keluar',async()=>{try{await fetch('/logout',{method:'POST',headers:{'X-CSRF-TOKEN':csrf}})}catch(e){}location.href='/login'});
 if(CFG.wa){$('wa').href=CFG.wa;$('wa').hidden=false}else $('wa-kosong').hidden=false;
 
