@@ -106,9 +106,6 @@ Folder `firmware/SmartHomeAlert/`. Isi Wi-Fi di `config.h`, upload `SmartHomeAle
 
 Jika proyek Supabase sudah punya tabel dari aplikasi lain, buat schema terpisah sekali lewat SQL Editor sebelum deploy:
 
-```sql
-create schema if not exists laravel authorization postgres;
-```
 
 Blueprint mengatur `DB_SCHEMA=laravel`, jadi migrasi Laravel berjalan di schema tersebut dan tidak mengubah tabel lama di `public`.
 
