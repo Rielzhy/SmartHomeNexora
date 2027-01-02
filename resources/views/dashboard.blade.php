@@ -28,7 +28,7 @@ button{cursor:pointer}
 .bawah{display:none}
 
 /* kerangka halaman */
-.main{padding:32px 40px 64px;max-width:1240px;width:100%}
+.main{padding:32px 40px 64px;max-width:1600px;width:100%;min-width:0;margin:0 auto}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 .ph h1{font-size:28px;font-weight:700;letter-spacing:-.5px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 14px;border-radius:99px;background:var(--card);box-shadow:var(--sh);white-space:nowrap}
