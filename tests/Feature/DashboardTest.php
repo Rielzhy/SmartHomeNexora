@@ -338,4 +338,9 @@ class DashboardTest extends TestCase
             ->assertSee('"wa":null', false)
             ->assertSee('Nomor WhatsApp belum diisi');
     }
+
+    public function test_dashboard_tidak_memuat_script_intro_lama(): void
+    {
+        $this->masuk()->get('/')->assertOk()->assertDontSee('design.js');
+    }
 }

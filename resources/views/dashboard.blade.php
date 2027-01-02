@@ -626,5 +626,4 @@ resetStat();sapa(ambil('nama',''));muatRiwayat();
 Promise.all([muatDevs(),muatKons()]).then(()=>{ipTersimpan=ambil('ip','');if(ipTersimpan)sambung(ipTersimpan,ambil('dev',null));else{$('hint').textContent='Masukkan IP yang tampil di Serial Monitor, atau coba Demo.';muatHist()}});
 setInterval(tick,1000);setInterval(muatHist,60000);
 </script>@endverbatim
-<script src="{{ asset('design.js') }}"></script>
 </body></html>
